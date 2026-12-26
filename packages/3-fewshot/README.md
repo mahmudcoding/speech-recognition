@@ -6,6 +6,11 @@
 
 In Lab 12 a pretrained network adapts from 1 or 5 examples per class in three ways: frozen, with only its head trained, or with everything trained at a tiny learning rate. Here the new class is a new speaker: each of us.
 
+- **Changes:** the number of clips used to adapt (1, 5, 20) and what is adapted (nothing, the decoder, everything)
+- **Stays fixed:** the speaker, their 30 test clips and the starting model
+- **Hypothesis:** the error on a new voice falls with more clips, and adapting only the decoder is safer with a single clip
+- **A surprise would be:** no gain at all, since USC already has 958 speakers
+
 ## Steps
 
 1. Prepare a list of 50 Uzbek sentences that appear in no dataset's test set.

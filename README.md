@@ -2,14 +2,28 @@
 
 CS412 Deep Learning final project · New Uzbekistan University · Fall 2026
 
-We fine-tune OpenAI's Whisper Small on the ISSAI Uzbek Speech Corpus (USC) and study it with four techniques from the course. At the midterm, one pass of fine-tuning took the word error rate on the USC test set from 117.7% to 20.9%. The final project asks what that result depends on:
+This is a research project, not a product: many Uzbek speech models already exist, and what we find out is the result. We fine-tune OpenAI's Whisper Small on the ISSAI Uzbek Speech Corpus (USC) and ask **what makes fine-tuning a large pretrained speech model work for a low-resource language, and why**. At the midterm, one pass of fine-tuning took the word error rate on the USC test set from 117.7% to 20.9%. Each package answers one part of the question with a controlled experiment built on a lab from the course:
 
 | Package | Question | Course |
 |---|---|---|
 | [1. How much data](packages/1-data/) | How much is pretraining worth at 1, 10 and 100 hours of speech? | Week 6, Lab 6 |
-| [2. Transfer strategy](packages/2-transfer/) | Which blocks to freeze, which to fine-tune, and at what learning rate? | Week 6, Lab 11 |
+| [2. Transfer strategy](packages/2-transfer/) | Does the lecture's rule "the less data you have, the more you freeze" hold for speech? | Week 6, Lab 11 |
 | [3. Few-shot speaker adaptation](packages/3-fewshot/) | How many clips of a new voice does the model need? | Week 11, Lab 12 |
 | [4. Inside the Transformer](packages/4-attention/) | What do attention and decoding do on Uzbek speech? | Week 13, Lab 14 |
+
+## How every experiment is run
+
+Every package follows the same method, so that its result means something.
+
+1. **Hypothesis first.** Write down the prediction, and the course claim it comes from, before running anything. A wrong prediction is a finding too.
+2. **One change at a time.** Everything else stays fixed: seed 42, the training data, the number of updates, and the 1,000 dev clips used for scoring.
+3. **A control.** Every result is compared with the run where nothing was changed.
+4. **Know the noise.** At the midterm, the same run with three seeds ended up to 0.7 WER points apart. A difference under 1 point is not a finding unless a second seed (43) confirms it, so each package repeats its key comparison with seed 43.
+5. **When, not only how much.** Every run is scored at 8 points during training, so the curves show when an effect appears.
+6. **A reason.** Each result needs an explanation: from the lecture, from the error examples, or from Package 4's attention maps.
+7. **Test sets choose nothing.** They are scored once, at the end.
+
+The final model is the last experiment: it combines the best data, the best transfer strategy and the better decoding, and tests whether their gains add up or overlap.
 
 ## Team
 

@@ -6,6 +6,11 @@
 
 Lab 6 trains the same network from scratch and fine-tuned on 10, 100 and 500 images per class, and asks for which amount pretraining helps most. Here the images become hours of speech and the network is Whisper Small.
 
+- **Changes:** the hours of training data (1, 10, 100) and the starting weights (pretrained or random)
+- **Stays fixed:** the model, seed 42, 3,000 updates and the dev clips used for scoring
+- **Hypothesis:** pretraining matters most when data is small, as Lab 6 found with images
+- **A surprise would be:** training from scratch catching up at 100 hours
+
 ## Steps
 
 1. Make USC training subsets of 1 hour, 10 hours and the full set (about 100 hours), with the same dev and test sets for every run. The shared training script does this with `train_hours`.
@@ -56,6 +61,7 @@ Score the test sets once, at the end, with `common/evaluate.py --manifest <file>
 - [ ] Chart of WER against hours of data, pretrained vs from scratch
 - [ ] WER and CER of run g on all three test sets
 - [ ] Character confusion matrix with the most common mix-ups
+- [ ] The key comparison repeated with seed 43 (`seed: 43` in the config)
 - [ ] Report section and 2 to 3 slides
 
-GPU: about 5 hours on a rented 24 GB GPU.
+GPU: about 6 hours on a rented 24 GB GPU, including the second seed.

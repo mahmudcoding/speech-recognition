@@ -6,6 +6,11 @@
 
 Lab 14 trains a small translation Transformer and prints, at every decoding step, which French word the decoder looks at. Whisper is the same encoder–decoder design, so the same plots work on speech, with audio time in place of French words.
 
+- **Changes:** the model (original or fine-tuned) and the decoding (greedy or beam search)
+- **Stays fixed:** the same clips in every comparison
+- **Hypothesis:** fine-tuning makes each written word line up with its own stretch of audio, and Uzbek words need more word pieces than English ones
+- **A surprise would be:** the attention barely changing while the error falls
+
 ## Steps
 
 1. Step-by-step decoding: for one Uzbek clip, print each step's word piece, its probability and where its cross-attention looks in the audio, like `translate()` in Lab 14.
