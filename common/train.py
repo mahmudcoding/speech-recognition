@@ -59,6 +59,9 @@ class Config:
     budget_clips: int = 100_144        # training clips seen in the whole run (default: one pass over USC)
     batch_size: int = 16               # clips per forward/backward pass
     accumulate: int = 1                # batches added up per weight update
+    # Recompute activations in the backward pass instead of storing them: slower, but needs far
+    # less GPU memory. For Whisper Medium and Large.
+    gradient_checkpointing: bool = False
     learning_rate: float = 3e-5
     warmup: float = 0.1                # share of updates with a rising learning rate, then linear decay
     weight_decay: float = 0.0
@@ -246,6 +249,9 @@ def main() -> None:
     processor = WhisperProcessor.from_pretrained(config.model)
     processor.tokenizer.set_prefix_tokens(language="uzbek", task="transcribe")
     model = build_model(config)
+    if config.gradient_checkpointing:
+        # The non-reentrant version also works when the first layers are frozen
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     frozen = apply_freeze(model, config.freeze)
     groups = param_groups(model, config)
     params = [p for g in groups for p in g["params"]]

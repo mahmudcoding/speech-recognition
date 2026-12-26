@@ -10,6 +10,7 @@ This is a research project, not a product: many Uzbek speech models already exis
 | [2. Transfer strategy](packages/2-transfer/) | Does the lecture's rule "the less data you have, the more you freeze" hold for speech? | Week 6, Lab 11 |
 | [3. Few-shot speaker adaptation](packages/3-fewshot/) | How many clips of a new voice does the model need? | Week 11, Lab 12 |
 | [4. Inside the Transformer](packages/4-attention/) | What do attention and decoding do on Uzbek speech? | Week 13, Lab 14 |
+| [5. Model size](packages/5-size/) | Does a bigger Whisper help, when does it pay off, and at what cost? | Lab 6; the professor's request |
 
 ## How every experiment is run
 
@@ -23,13 +24,13 @@ Every package follows the same method, so that its result means something.
 6. **A reason.** Each result needs an explanation: from the lecture, from the error examples, or from Package 4's attention maps.
 7. **Test sets choose nothing.** They are scored once, at the end.
 
-The final model is the last experiment: it combines the best data, the best transfer strategy and the better decoding, and tests whether their gains add up or overlap.
+The final model is the last experiment: the best model size, trained with the best data and transfer strategy and decoded with the better setting, tests whether their gains add up or overlap.
 
 ## Team
 
 | Member | Part |
 |---|---|
-| Nosirov Mahmud | Project manager: shared pipeline, baseline, final model |
+| Nosirov Mahmud | Project manager: shared pipeline, baseline, Package 5 (model size), final model |
 | Mahmudov Shoxrux Mirzo | |
 | Xamidov Saidmurod | |
 | Azamat Davronov | |
@@ -48,7 +49,7 @@ The final model is the last experiment: it combines the best data, the best tran
 
 ## Setup
 
-**On a rented GPU** (the baseline, the final model, Packages 1 and 2): rent a Linux machine with an NVIDIA GPU of 24 GB or more (RTX 4090, A40, L40S or A100; RTX 50-series cards need a newer PyTorch build) and at least 50 GB of disk. Then:
+**On a rented GPU** (the baseline, the final model, Packages 1, 2 and 5): rent a Linux machine with an NVIDIA GPU of 24 GB or more (RTX 4090, A40, L40S or A100; RTX 50-series cards need a newer PyTorch build) and at least 50 GB of disk. Package 5's large models need an A100 80 GB. Then:
 
 ```bash
 git clone https://github.com/mahmudcoding/speech-recognition
@@ -79,6 +80,7 @@ Every training option and its default is in the `Config` class of `common/train.
 | `from_scratch` | Start from random weights instead of the pretrained ones |
 | `freeze` | Freeze every parameter whose name matches a pattern, such as `model.encoder.*` |
 | `lr_groups` | Give the parameters that match a pattern their own learning rate |
+| `gradient_checkpointing` | Recompute activations instead of storing them: slower, but needs far less GPU memory, for Medium and Large |
 | `results_dir` | Also write the run's results row and curve to this folder, for git |
 
 Each package's README lists the commands for its own results.
