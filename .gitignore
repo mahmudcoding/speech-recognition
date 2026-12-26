@@ -1,0 +1,9 @@
+# Large or machine-specific: datasets, checkpoints and logs stay on the GPU machine
+data/
+runs/
+.venv/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

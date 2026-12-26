@@ -1,0 +1,14 @@
+# The shared baseline: the midterm's final settings. Every package compares against this run.
+# Every option and its default is in common/train.py (class Config).
+model: openai/whisper-small
+train_manifest: data/manifests/train_clean.jsonl
+budget_clips: 100144     # one pass over the cleaned USC training set
+batch_size: 16
+accumulate: 1
+learning_rate: 3.0e-5
+warmup: 0.1              # share of updates with a rising learning rate, then linear decay
+seed: 42
+eval_manifest: data/manifests/dev.jsonl
+eval_clips: 1000         # a fixed random slice of dev, the same in every run
+eval_every: 0.125        # evaluate after every eighth of the run
+results_dir: results

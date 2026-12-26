@@ -1,0 +1,8 @@
+# Everyone's first model: about 10 minutes on a 24 GB GPU. Run it with your own name:
+#   uv run python common/train.py configs/small.yaml --name small-yourname
+base: baseline.yaml
+budget_clips: 6000       # 375 updates, about 6% of one pass over the training set
+eval_clips: 200
+eval_every: 0.5
+save_checkpoints: false
+results_dir: results/first-runs
