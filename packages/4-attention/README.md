@@ -1,6 +1,6 @@
 # Package 4: Inside the Transformer and demo
 
-**Owner:** *(fill in)* · **Course:** Week 13 lecture (Transformers), Lab 14
+**Owner:** Xamidov Saidmurod ([tasks](../../tasks/saidmurod-xamidov.md)) · **Course:** Week 13 lecture (Transformers), Lab 14
 
 **Question:** what do Whisper's attention and decoding do on Uzbek speech, and how does fine-tuning change them?
 

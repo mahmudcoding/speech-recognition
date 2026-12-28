@@ -1,6 +1,6 @@
 # Package 2: Transfer strategy
 
-**Owner:** *(fill in)* · **Course:** Week 6 lecture (transfer learning), Lab 11 Problems 3 and 4, Lab 6
+**Owner:** Temur Erkinov ([tasks](../../tasks/temur-erkinov.md)) · **Course:** Week 6 lecture (transfer learning), Lab 11 Problems 3 and 4, Lab 6
 
 **Question:** does the lecture's rule "the less data you have, the more you freeze" hold for speech?
 

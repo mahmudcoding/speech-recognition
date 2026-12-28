@@ -28,13 +28,13 @@ The final model is the last experiment: the best model size, trained with the be
 
 ## Team
 
-| Member | Part |
-|---|---|
-| Nosirov Mahmud | Project manager: shared pipeline, baseline, Package 5 (model size), final model |
-| Mahmudov Shoxrux Mirzo | |
-| Xamidov Saidmurod | |
-| Azamat Davronov | |
-| Temur Erkinov | |
+| Member | Part | Tasks |
+|---|---|---|
+| Nosirov Mahmud | Project manager: shared pipeline, baseline, Package 5 (model size), final model | [tasks](tasks/mahmud-nosirov.md) |
+| Mahmudov Shoxrux Mirzo | Package 1: How much data | [tasks](tasks/shoxrux-mirzo-mahmudov.md) |
+| Temur Erkinov | Package 2: Transfer strategy | [tasks](tasks/temur-erkinov.md) |
+| Azamat Davronov | Package 3: Few-shot speaker adaptation | [tasks](tasks/azamat-davronov.md) |
+| Xamidov Saidmurod | Package 4: Inside the Transformer, and the demo video | [tasks](tasks/saidmurod-xamidov.md) |
 
 ## What is where
 
@@ -43,13 +43,14 @@ The final model is the last experiment: the best model size, trained with the be
 | `common/` | The shared pipeline: data preparation, training, scoring, results |
 | `configs/` | `baseline.yaml`, the run every package compares against, and `small.yaml`, everyone's first model |
 | `packages/` | One folder per package: its brief, configs, code and results |
+| `tasks/` | One file per member: their tasks, dates and what to hand in, plus the team's checkpoints |
 | `results/` | Results of the shared baseline, the final model and everyone's first runs |
 | `setup_gpu.sh` | Prepares a fresh rented GPU machine in one command |
 | `colab_quickstart.ipynb` | The same start on Google Colab, for Packages 3 and 4 |
 
 ## Setup
 
-**On a rented GPU** (the baseline, the final model, Packages 1, 2 and 5): rent a Linux machine with an NVIDIA GPU of 24 GB or more (RTX 4090, A40, L40S or A100; RTX 50-series cards need a newer PyTorch build) and at least 50 GB of disk. Package 5's large models need an A100 80 GB. Then:
+**On a rented GPU** (the baseline, the final model, Packages 1, 2 and 5): rent a Linux machine with an NVIDIA GPU of 24 GB or more (RTX 4090, A40, L40S or A100; RTX 50-series cards need a newer PyTorch build) and at least 50 GB of disk. Package 5's large models need 48 GB, such as an RTX 6000 Ada. Then:
 
 ```bash
 git clone https://github.com/mahmudcoding/speech-recognition
@@ -94,15 +95,11 @@ Each package's README lists the commands for its own results.
 
 ## For team members
 
+Your own tasks and dates are in [tasks/](tasks/): one file per person, with the team's checkpoints in its README.
+
 1. Accept the GitHub invitation, then clone the repo.
 2. Make your commits count as yours: run `git config user.name "Your Name"` and `git config user.email "you@example.com"` in the repo, with an email address that is on your GitHub account.
-3. By 30 December, train your first model and commit its result:
-
-   ```bash
-   uv run python common/train.py configs/small.yaml --name small-yourname
-   git add results/first-runs/small-yourname.* && git commit -m "First small model" && git push
-   ```
-
+3. By 30 December, train your first model on a rented GPU and commit its result from your laptop, as [tasks/README.md](tasks/README.md#your-first-small-model) shows step by step.
 4. Work in your package's folder. Changes to `common/` go through a pull request, so the shared code keeps working for everyone.
 5. Commit small and often, with messages that say what changed.
 

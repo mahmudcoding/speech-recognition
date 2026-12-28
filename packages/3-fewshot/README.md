@@ -1,6 +1,6 @@
 # Package 3: Few-shot speaker adaptation
 
-**Owner:** *(fill in)* · **Course:** Week 11 lecture (few-shot learning), Lab 12
+**Owner:** Azamat Davronov ([tasks](../../tasks/azamat-davronov.md)) · **Course:** Week 11 lecture (few-shot learning), Lab 12
 
 **Question:** how many clips of a new voice does the model need to adapt to it?
 

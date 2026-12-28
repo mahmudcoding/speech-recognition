@@ -1,6 +1,6 @@
 # Package 1: How much data
 
-**Owner:** *(fill in)* · **Course:** Week 6 lecture (transfer learning), Lab 6 Tasks 2 and 3
+**Owner:** Mahmudov Shoxrux Mirzo ([tasks](../../tasks/shoxrux-mirzo-mahmudov.md)) · **Course:** Week 6 lecture (transfer learning), Lab 6 Tasks 2 and 3
 
 **Question:** how much is pretraining worth at different amounts of Uzbek speech?
 

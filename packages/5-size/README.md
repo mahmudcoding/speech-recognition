@@ -1,6 +1,6 @@
 # Package 5: Model size
 
-**Owner:** Nosirov Mahmud (project manager) · **Course:** Lab 6's comparison of two pretrained networks, and the professor's request to fine-tune bigger sizes
+**Owner:** Nosirov Mahmud, project manager ([tasks](../../tasks/mahmud-nosirov.md)) · **Course:** Lab 6's comparison of two pretrained networks, and the professor's request to fine-tune bigger sizes
 
 **Question:** does a bigger Whisper help Uzbek, when does it pay off, and at what cost?
 
@@ -59,4 +59,4 @@ For the 1-hour runs, add `train_hours: 1`. Medium usually fits with `batch_size:
 - [ ] The best run, which becomes the final model
 - [ ] Report section and the closing slides
 
-GPU: about 8 hours on a rented A100 80 GB, since fully fine-tuning Large-v3 needs far more than 24 GB.
+GPU: about 8 hours on a rented 48 GB RTX 6000 Ada (about $0.55 to $0.65 an hour on Vast.ai), since fully fine-tuning Large-v3 needs far more than 24 GB.
